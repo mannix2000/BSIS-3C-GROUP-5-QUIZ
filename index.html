@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Change Management</title>
+<style>
+  :root{font-family:Arial,Helvetica,sans-serif;color:#0f172a}
+  body{background:#f3f4f6;margin:0;padding:20px;line-height:1.45}
+  .wrap{max-width:980px;margin:0 auto}
+  header{display:flex;align-items:center;gap:16px;background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,.06)}
+  header h1{font-size:1.05rem;margin:0}
+  .timer{margin-left:auto;background:#fff2f2;color:#9b111e;padding:8px 12px;border-radius:999px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(155,17,30,.06)}
+  .card{background:#fff;padding:18px;margin-top:18px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,.04)}
+  label{display:block;font-weight:700;margin-bottom:6px}
+  .meta{color:#6b7280;margin-bottom:12px}
+  select,input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid #e5e7eb;margin-bottom:12px;font-size:0.95rem}
+  button{background:#1f6feb;color:#fff;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+  button.secondary{background:#eef2ff;color:#1f6feb}
+  .muted{color:#6b7280;font-size:.9rem}
+  .question{padding:12px;border-radius:8px;border:1px solid #eef2f5;margin-bottom:12px;background:#fbfcfe}
+  .qcase{font-weight:600;margin-bottom:8px}
+  .small{font-size:.92rem;color:#374151}
+  #submitMsg{display:none;margin-top:12px;padding:10px;border-radius:8px;background:#ecfdf5;color:#065f46;font-weight:700}
+  @media(min-width:800px){ header h1{font-size:1.15rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Change Management</h1>
+    <div class="timer" id="timer">40:00</div>
+  </header>
+
+  <div class="card" id="accessCodeSection">
+    <label>Enter Exam Access Code</label>
+    <input id="examCodeInput" type="text" placeholder="Enter access code (provided by instructor)" />
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="examCodeBtn">Start Exam</button>
+      <div class="muted" style="margin-left:auto">Access code required — contact your instructor</div>
+    </div>
+    <p id="codeError" class="muted" style="color:#b91c1c;display:none;margin-top:8px">Incorrect code. Try again.</p>
+  </div>
+
+  <form id="examForm" class="card" autocomplete="off" style="display:none">
+    <label>Student Name</label>
+    <input id="studentName" type="text" placeholder="Last name, First name" />
+    <p class="meta">Instructions: Select the best answer. Questions and visible choices will be randomized each load. Default focus remains on <em>-- Select Answer --</em>.</p>
+
+    <div id="questions">
+
+<!-- Question 1 -->
+<div class="question" data-qid="1">
+  <label>1. A client complains that their approval process takes too long. After modeling it in BPMN, you see no obvious errors. What should you do next?</label>
+  <select name="q1">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Run a process simulation to identify bottlenecks</option>
+    <option value="B">B. Redesign the BPMN diagram from scratch</option>
+    <option value="C">C. Add more approval tasks</option>
+    <option value="D">D. Reduce the number of employees</option>
+  </select>
+</div>
+
+<!-- Question 2 -->
+<div class="question" data-qid="2">
+  <label>2. A company wants to test how their workflow performs during peak customer hours. Which simulation input is essential?</label>
+  <select name="q2">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Employee salaries</option>
+    <option value="B">B. Customer arrival rate</option>
+    <option value="C">C. Diagram colors</option>
+    <option value="D">D. Office floor layout</option>
+  </select>
+</div>
+
+<!-- Question 3 -->
+<div class="question" data-qid="3">
+  <label>3. Your client wants to hire more staff but doesn’t know if it will improve process speed. What scenario should you run?</label>
+  <select name="q3">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Policy change scenario</option>
+    <option value="B">B. Resource variation scenario</option>
+    <option value="C">C. Demand fluctuation scenario</option>
+    <option value="D">D. Organizational restructuring</option>
+  </select>
+</div>
+
+<!-- Question 4 -->
+<div class="question" data-qid="4">
+  <label>4. A reviewer says your BPMN diagram looks good, but they can’t understand real-time behavior. What should you use?</label>
+  <select name="q4">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. A static flowchart</option>
+    <option value="B">B. A simulation tool</option>
+    <option value="C">C. A spreadsheet</option>
+    <option value="D">D. A wireframe design</option>
+  </select>
+</div>
+
+<!-- Question 5 -->
+<div class="question" data-qid="5">
+  <label>5. You run a simulation and see long waiting times before a specific task. What does this typically indicate?</label>
+  <select name="q5">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Unnecessary gateways</option>
+    <option value="B">B. A process bottleneck</option>
+    <option value="C">C. A modeling error</option>
+    <option value="D">D. Too many start events</option>
+  </select>
+</div>
+
+<!-- Question 6 -->
+<div class="question" data-qid="6">
+  <label>6. A company wants to know the impact of removing an approval step. Which scenario should you simulate?</label>
+  <select name="q6">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Policy change</option>
+    <option value="B">B. Resource variation</option>
+    <option value="C">C. Financial forecasting</option>
+    <option value="D">D. Cost budgeting</option>
+  </select>
+</div>
+
+<!-- Question 7 -->
+<div class="question" data-qid="7">
+  <label>7. Your boss asks you whether increasing automation will reduce cost and processing time. What should you do?</label>
+  <select name="q7">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Guess using industry averages</option>
+    <option value="B">B. Run a simulation with process redesign scenarios</option>
+    <option value="C">C. Create a new BPMN diagram only</option>
+    <option value="D">D. Interview employees</option>
+  </select>
+</div>
+
+<!-- Question 8 -->
+<div class="question" data-qid="8">
+  <label>8. You must ensure your simulation reflects real operations. What is the first thing you must verify?</label>
+  <select name="q8">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Diagram background color</option>
+    <option value="B">B. Simulation input accuracy</option>
+    <option value="C">C. Font size of BPMN elements</option>
+    <option value="D">D. Number of gateways</option>
+  </select>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-qid="9">
+  <label>9. A client wants to know how many workers are needed at minimum to maintain service levels. What analysis helps with this?</label>
+  <select name="q9">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Historical review</option>
+    <option value="B">B. Resource optimization via simulation</option>
+    <option value="C">C. Manual time tracking</option>
+    <option value="D">D. Qualitative interviews</option>
+  </select>
+</div>
+
+<!-- Question 10 -->
+<div class="question" data-qid="10">
+  <label>10. During a simulation, the model crashes because task times were never defined. What did you forget to provide?</label>
+  <select name="q10">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Simulation inputs</option>
+    <option value="B">B. Diagram labels</option>
+    <option value="C">C. Swimlanes</option>
+    <option value="D">D. Conditional gateways</option>
+  </select>
+</div>
+
+<!-- Question 11 -->
+<div class="question" data-qid="11">
+  <label>11. You must present different projected outcomes for next quarter. What BPM tool feature helps most?</label>
+  <select name="q11">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Process animations</option>
+    <option value="B">B. Scenario analysis</option>
+    <option value="C">C. Exporting to PNG</option>
+    <option value="D">D. Using color codes</option>
+  </select>
+</div>
+
+<!-- Question 12 -->
+<div class="question" data-qid="12">
+  <label>12. A manager wants to know what happens if customer demand doubles. Which scenario is appropriate?</label>
+  <select name="q12">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Demand fluctuation</option>
+    <option value="B">B. Policy change</option>
+    <option value="C">C. Resource restriction</option>
+    <option value="D">D. Automation increase</option>
+  </select>
+</div>
+
+<!-- Question 13 -->
+<div class="question" data-qid="13">
+  <label>13. A process seems efficient, but cost is too high. Which simulation objective addresses this issue?</label>
+  <select name="q13">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Performance monitoring</option>
+    <option value="B">B. Optimization</option>
+    <option value="C">C. Visualization</option>
+    <option value="D">D. Styling</option>
+  </select>
+</div>
+
+<!-- Question 14 -->
+<div class="question" data-qid="14">
+  <label>14. A decision-making committee wants numbers, not opinions. What does simulation provide?</label>
+  <select name="q14">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Data-driven results</option>
+    <option value="B">B. Employee feedback</option>
+    <option value="C">C. Qualitative insights only</option>
+    <option value="D">D. Better colors in the diagram</option>
+  </select>
+</div>
+
+<!-- Question 15 -->
+<div class="question" data-qid="15">
+  <label>15. The client asks you how the process behaves in the worst-case scenario. What should you run?</label>
+  <select name="q15">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. BPMN validation</option>
+    <option value="B">B. Scenario analysis</option>
+    <option value="C">C. Diagram simplification</option>
+    <option value="D">D. Resource reassignment</option>
+  </select>
+</div>
+
+<!-- Question 16 -->
+<div class="question" data-qid="16">
+  <label>16. You see from a simulation that a task has low resource utilization. What does this suggest?</label>
+  <select name="q16">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Too many workers assigned</option>
+    <option value="B">B. Workers lack training</option>
+    <option value="C">C. A missing BPMN event</option>
+    <option value="D">D. Incorrect diagram formatting</option>
+  </select>
+</div>
+
+<!-- Question 17 -->
+<div class="question" data-qid="17">
+  <label>17. A simulation shows that cycle time increases when demand rises. What can help maintain performance?</label>
+  <select name="q17">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Reducing process visibility</option>
+    <option value="B">B. Increasing resources or automation</option>
+    <option value="C">C. Decreasing customer arrival</option>
+    <option value="D">D. Adding decorative BPMN icons</option>
+  </select>
+</div>
+
+<!-- Question 18 -->
+<div class="question" data-qid="18">
+  <label>18. A client wants to reduce operational risks. What is the advantage of scenario testing?</label>
+  <select name="q18">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. It increases project budget</option>
+    <option value="B">B. It reduces risks by revealing outcomes beforehand</option>
+    <option value="C">C. It eliminates the need for redesign</option>
+    <option value="D">D. It guarantees zero failures</option>
+  </select>
+</div>
+
+<!-- Question 19 -->
+<div class="question" data-qid="19">
+  <label>19. You redesign a workflow. Before implementing it, what should you do?</label>
+  <select name="q19">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Deliver it directly to IT</option>
+    <option value="B">B. Test it using process simulation</option>
+    <option value="C">C. Skip testing to save time</option>
+    <option value="D">D. Only ask employees for opinions</option>
+  </select>
+</div>
+
+<!-- Question 20 -->
+<div class="question" data-qid="20">
+  <label>20. A simulation reveals tasks queueing up before a gateway. What likely causes this?</label>
+  <select name="q20">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. A misaligned diagram</option>
+    <option value="B">B. A process bottleneck</option>
+    <option value="C">C. Too many fonts</option>
+    <option value="D">D. Extra documentation</option>
+  </select>
+</div>
+
+<!-- Question 21 -->
+<div class="question" data-qid="21">
+  <label>21. Your client wants to know if a new policy slows down the process. Which method is best?</label>
+  <select name="q21">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. BPMN coloring</option>
+    <option value="B">B. Scenario simulation</option>
+    <option value="C">C. Text-based explanation</option>
+    <option value="D">D. Manual estimation</option>
+  </select>
+</div>
+
+<!-- Question 22 -->
+<div class="question" data-qid="22">
+  <label>22. A process simulation shows 90% utilization of a resource. What does this mean?</label>
+  <select name="q22">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. The resource is underused</option>
+    <option value="B">B. The resource is near capacity</option>
+    <option value="C">C. The resource is irrelevant</option>
+    <option value="D">D. A modeling error</option>
+  </select>
+</div>
+
+<!-- Question 23 -->
+<div class="question" data-qid="23">
+  <label>23. When performing decision support, simulation helps by providing:</label>
+  <select name="q23">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Financial audits</option>
+    <option value="B">B. Evidence-based outcomes</option>
+    <option value="C">C. Employee surveys</option>
+    <option value="D">D. Meeting notes</option>
+  </select>
+</div>
+
+<!-- Question 24 -->
+<div class="question" data-qid="24">
+  <label>24. Your client asks you to predict future outcomes from historical data. What simulation objective is this?</label>
+  <select name="q24">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Forecasting</option>
+    <option value="B">B. Visualization</option>
+    <option value="C">C. Documentation</option>
+    <option value="D">D. Archiving</option>
+  </select>
+</div>
+
+<!-- Question 25 -->
+<div class="question" data-qid="25">
+  <label>25. You want to compare the current process with a redesigned one. What feature helps?</label>
+  <select name="q25">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Color templates</option>
+    <option value="B">B. Multi-scenario simulation</option>
+    <option value="C">C. Extra BPMN pools</option>
+    <option value="D">D. Static diagrams only</option>
+  </select>
+</div>
+
+<!-- Question 26 -->
+<div class="question" data-qid="26">
+  <label>26. A project requires testing process behavior under multiple varying conditions. What tool is essential?</label>
+  <select name="q26">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. BPMN modeler only</option>
+    <option value="B">B. Simulation engine</option>
+    <option value="C">C. Presentation software</option>
+    <option value="D">D. Spreadsheet viewer</option>
+  </select>
+</div>
+
+<!-- Question 27 -->
+<div class="question" data-qid="27">
+  <label>27. A client wants to understand how simulation results change when resources are limited. What scenario is this?</label>
+  <select name="q27">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Resource variation</option>
+    <option value="B">B. Policy rework</option>
+    <option value="C">C. Demand drop</option>
+    <option value="D">D. External risks</option>
+  </select>
+</div>
+
+<!-- Question 28 -->
+<div class="question" data-qid="28">
+  <label>28. Simulation results show long queues during high demand. What is the most practical recommendation?</label>
+  <select name="q28">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. Reduce gateways</option>
+    <option value="B">B. Increase staffing or automation during peak times</option>
+    <option value="C">C. Remove subprocesses</option>
+    <option value="D">D. Add documentation</option>
+  </select>
+</div>
+
+<!-- Question 29 -->
+<div class="question" data-qid="29">
+  <label>29. You need to design a BPMN model that stakeholders can understand easily. Why use BPMN?</label>
+  <select name="q29">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. It uses standardized symbols understood by many roles</option>
+    <option value="B">B. It has advanced color features</option>
+    <option value="C">C. It replaces simulation</option>
+    <option value="D">D. It is only for developers</option>
+  </select>
+</div>
+
+<!-- Question 30 -->
+<div class="question" data-qid="30">
+  <label>30. A business wants to close the gap between their designed process and real execution. What should they use?</label>
+  <select name="q30">
+    <option value="">-- Select Answer --</option>
+    <option value="A">A. BPMN alone</option>
+    <option value="B">B. BPMN + simulation</option>
+    <option value="C">C. Text-only documentation</option>
+    <option value="D">D. Email-based approvals</option>
+  </select>
+</div>
+
+</div>
+
+
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+      <button type="submit" id="submitBtn">Submit Answers</button>
+      <button type="button" id="downloadBtn" class="secondary" disabled>Download Results (.txt)</button>
+      <div style="margin-left:auto" class="muted">Make sure name is filled before submit.</div>
+    </div>
+    <div id="submitMsg"></div>
+  </form>
+</div>
+
+<script>
+(function(){
+  // === Config ===
+  const ACCESS_CODE = "GARAA-2025";
+  const PASS_PERCENT = 75;
+  const START_SECONDS = 30 * 60;
+  const ATTEMPT_DEDUCTION = 3;
+  let totalSeconds = START_SECONDS, timerInterval = null, examStarted = false;
+
+  // === Original correct answers in the original question order (1..40) ===
+  const originalCorrect = [
+    "A","B","B","B","B","A","B","A","B","A",
+    "B","A","B","A","B","A","B","A","B","B",
+    "B","B","B","A","B","B","A","B","A","B"
+  ];
+
+  // running correct answers will be remapped after randomization
+  let correctAnswers = originalCorrect.slice();
+
+  // === Elements ===
+  const timerEl = document.getElementById('timer');
+  const examForm = document.getElementById('examForm');
+  const accessSection = document.getElementById('accessCodeSection');
+  const examCodeBtn = document.getElementById('examCodeBtn');
+  const examCodeInput = document.getElementById('examCodeInput');
+  const codeError = document.getElementById('codeError');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const submitMsg = document.getElementById('submitMsg');
+  const questionsContainer = document.getElementById('questions');
+
+  // Timer functions
+  function updateTimerDisplay(){
+    const m = Math.floor(totalSeconds/60);
+    const s = totalSeconds % 60;
+    timerEl.textContent = (m<10? '0'+m : m) + ':' + (s<10? '0'+s : s);
+  }
+  function startTimer(){
+    clearInterval(timerInterval);
+    timerInterval = setInterval(()=>{
+      totalSeconds--;
+      if(totalSeconds <= 0){
+        clearInterval(timerInterval);
+        lockExam();
+        return;
+      }
+      updateTimerDisplay();
+    },1000);
+  }
+  function lockExam(){
+    examForm.querySelectorAll('select,input').forEach(el => el.disabled = true);
+    submitMsg.style.display = 'block';
+    submitMsg.textContent = '⏰ Time is up! Auto-submitting your answers...';
+    setTimeout(()=> submitAnswers(true), 700);
+  }
+
+  // Anti-cheat
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('copy', e => e.preventDefault());
+  document.addEventListener('cut', e => e.preventDefault());
+  document.addEventListener('selectstart', e => e.preventDefault());
+  document.addEventListener('keydown', e => {
+    if((e.ctrlKey || e.metaKey) && ['c','x','u','s','a','p'].includes(e.key.toLowerCase())) e.preventDefault();
+  });
+  function resetExam(reason){
+    if(!examStarted) return;
+    alert('Exam reset due to ' + reason + '. The page will reload.');
+    location.reload();
+  }
+  document.addEventListener('visibilitychange', ()=> { if(document.hidden && examStarted) resetExam('tab change'); });
+  window.addEventListener('blur', ()=> { if(examStarted) resetExam('window minimize or focus loss'); });
+
+  // Access code start logic
+  examCodeBtn.addEventListener('click', function(){
+    if((examCodeInput.value || '').trim() === ACCESS_CODE){
+      codeError.style.display = 'none';
+      accessSection.style.display = 'none';
+      examForm.style.display = 'block';
+      examStarted = true;
+      totalSeconds = START_SECONDS;
+      updateTimerDisplay();
+      startTimer();
+      randomizeQuestionsAndAnswers(); // randomize after showing exam
+    } else {
+      codeError.style.display = 'block';
+    }
+  });
+  examCodeInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); examCodeBtn.click(); }
+  });
+
+  // Submission
+  examForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = (document.getElementById('studentName').value || '').trim();
+    if(!name){ alert('Please enter your name before submitting.'); return; }
+    submitAnswers(false);
+  });
+
+  function submitAnswers(isTimeout){
+    clearInterval(timerInterval);
+    examStarted = false;
+    const name = (document.getElementById('studentName').value || '').trim() || 'UNKNOWN';
+    const total = correctAnswers.length;
+    let correct = 0;
+    const report = [];
+
+    report.push('Student: ' + name);
+    report.push('Timestamp: ' + new Date().toLocaleString());
+    report.push('');
+
+    for(let i=1;i<=total;i++){
+      const sel = examForm.querySelector('[name=q' + i + ']');
+      const chosen = sel && sel.value ? sel.value : '';
+      const correctLetter = correctAnswers[i-1] || '';
+      const chosenText = sel ? (sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '') : '';
+      let correctText = '';
+      if(sel){
+        for(let k=0;k<sel.options.length;k++){
+          if(sel.options[k].value === correctLetter){ correctText = sel.options[k].text; break; }
+        }
+      }
+      const isCorrect = chosen === correctLetter;
+      if(isCorrect) correct++;
+      report.push('Q' + i + ': ' + (isCorrect? '✅' : '❌') + ' Your: ' + (chosenText || '(blank)') + ' | Correct: ' + (correctText || '(not found)'));
+    }
+
+    // --- New: Attempt tracking and deduction ---
+    let attemptCount = parseInt(localStorage.getItem('exam_attempts') || '0', 10);
+    attemptCount++;
+    localStorage.setItem('exam_attempts', attemptCount);
+
+    let deduction = ATTEMPT_DEDUCTION * (attemptCount - 1);
+    let adjustedScore = Math.max(correct - deduction, 0);
+    let percent = Math.round((adjustedScore / total) * 100);
+    let passed = percent >= PASS_PERCENT;
+
+    report.push('');
+    report.push('Score: ' + adjustedScore + '/' + total + ' (' + percent + '%) after ' + attemptCount + ' attempt(s)');
+    report.push('Result: ' + (passed ? 'PASSED ✅' : 'FAILED ❌'));
+
+    submitMsg.style.display = 'block';
+    submitMsg.textContent = 'Exam submitted. Score: ' + adjustedScore + '/' + total + ' (' + percent + '%) — ' + (passed ? 'PASSED ✅' : 'FAILED ❌') + ' | Attempt #' + attemptCount;
+
+    const blob = new Blob([report.join('\n')], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+
+    // 🔐 Secure Download - Password Required
+    window.reportData = report.join('\n');
+    downloadBtn.disabled = false;
+    downloadBtn.onclick = function(){
+      const ANSWER_DOWNLOAD_PASSWORD = "123456789"; // Instructor password
+      const pwd = prompt("Enter Instructor Password to Download Results:");
+
+      if(pwd !== ANSWER_DOWNLOAD_PASSWORD){
+        alert("❌ Incorrect Password — Download Blocked");
+        return;
+      }
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (name.replace(/\s+/g,'_') || 'answers') + '_results.txt';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },3000);
+    };
+
+    examForm.querySelectorAll('select,input,button').forEach(el => {
+      if(el !== downloadBtn) el.disabled = true;
+    });
+  }
+
+  // === RANDOMIZER FUNCTION ===
+  function shuffleArray(arr){
+    for(let i=arr.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+    return arr;
+  }
+
+  function randomizeQuestionsAndAnswers(){
+    const container = questionsContainer;
+    const blocks = Array.from(container.querySelectorAll('.question'));
+
+    const shuffled = shuffleArray(blocks.slice());
+    const newCorrect = [];
+    container.innerHTML = '';
+
+    shuffled.forEach((block, idx) => {
+      container.appendChild(block);
+
+      const origQid = parseInt(block.getAttribute('data-qid'), 10);
+      newCorrect[idx] = originalCorrect[origQid - 1];
+
+      const select = block.querySelector('select');
+      if(select){
+        const placeholder = Array.from(select.options).find(o => o.value === "");
+        const opts = Array.from(select.options).filter(o => o.value !== "");
+        shuffleArray(opts);
+        select.innerHTML = "";
+        if(placeholder) select.appendChild(placeholder);
+        opts.forEach(o => select.appendChild(o));
+        select.name = 'q' + (idx + 1);
+      }
+    });
+
+    correctAnswers = newCorrect.slice();
+  }
+
+  updateTimerDisplay();
+})();
+</script>
+
+
+
+
+</body>
+</html>
